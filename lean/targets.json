@@ -24,6 +24,30 @@
           "value": "这一分类刻画了沿圈连续的集合及其他顶点集何时在圈图幂的边等周不等式中取等。"
         }
       },
+      "review": {
+        "boundary_cases": "The allowed order starts at two. The complete cutoff is inclusive. The next even order has missing antipodal edges. Empty and tied smaller sides, the size cutoff and wrapping intervals are accounted for.",
+        "correspondence": {
+          "conclusion": "A set maximizes exactly when it meets its branch criterion for a complete power, a small side described by the empty set or signed offsets, or a cyclic interval at the remaining sizes.",
+          "correspondence": "Comparison with every equal-size subset expresses attaining the maximum. The target tests the three cases in both directions and includes cardinality ties and modular wraparound.",
+          "definitions": "Finite residues carry the simple cycle power defined through shortest walks. The target uses induced unordered edge counts, the smaller side of the vertex cut, signed offsets, and cyclic intervals.",
+          "hypotheses": "The order, radius and selected size are positive, the radius is below the order, and the size is at most the order. Both the selection and every admitted competitor have the prescribed size.",
+          "reviewer": "site-review-FceQqis9jvDsVVOE33UI-A3F874n-meYIbrnqtcdZEA",
+          "scope": "The classification covers the external author’s general question across the full source range. The fixed Trureturing declaration provides it in the second conjunct.",
+          "source_statement": "The unnumbered question after Theorem One in the first arXiv version asks for the complete classification of maximizing sets. The theorem and introduction supply the parameter range and objective."
+        },
+        "dependencies": "The frozen definitions use Mathlib simple graphs, extended distance and finite sets. The proof pins the Trureturing graph-power classification and derives its order bound from the source hypotheses.",
+        "domains": "The parameters are natural numbers. Sets of finite residues model the vertex subsets. Vertex shifts are modular and magnitude inequalities use the ordinary representatives.",
+        "evidence": {
+          "audit_sha256": "a0289b783ea692b6cb380aeddb6eca5e8c24f0d1892d9856119d5fa9378e63a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c3edb2f9be6d54ef2f2def7b93a95326158b47c1ad7deda374eb18b2326fc67"
+        },
+        "nonvacuity": "At each permitted size a cyclic interval exists and attains the maximum by the source theorem. The alternating triple illustrates an additional maximizer in the small-side branch.",
+        "preparer": "site-publication-ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
+        "reviewer": "site-review-FceQqis9jvDsVVOE33UI-A3F874n-meYIbrnqtcdZEA",
+        "source_sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60",
+        "target_digest": "c8907385a2c213d84ef3604543b622c043b15f426b8ec2692a844fdb188cf1f5"
+      },
       "source": {
         "authors": [
           "Kristiyan Vasilev"
@@ -34,7 +58,7 @@
         "revision": "ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
         "sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8907385a2c213d84ef3604543b622c043b15f426b8ec2692a844fdb188cf1f5"
     }
   }

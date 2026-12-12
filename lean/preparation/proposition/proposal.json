@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integers $n,s,k$ are positive, with $s<n$ and $k\\le n$.",
+      "id": "parameters",
+      "lean_fragment": "∀ n s k : ℕ, 0 < s → s < n → 0 < k → k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_n^s$ have vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance in the cycle $C_n$ is at most $s$.",
+      "id": "graph-power",
+      "lean_fragment": "def wishpoolCyclePower (n s : ℕ) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ (s : ℕ∞)\n  symm.symm x y h := ⟨h.1.symm, by simpa only [SimpleGraph.edist_comm] using h.2⟩\n  loopless.irrefl _ h := h.1 rfl",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $U\\subseteq\\mathbb{Z}/n\\mathbb{Z}$, write $e_s(U)$ for the number of undirected edges with both endpoints in $U$.",
+      "id": "induced-edge-count",
+      "lean_fragment": "noncomputable def wishpoolCyclePowerEdgeCount {n : ℕ} (s : ℕ) (U : Finset (Fin n)) : ℕ :=\n  Nat.card (((wishpoolCyclePower n s).induce (U : Set (Fin n))).edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $e_s(U)\\ge e_s(V)$ for every $k$-element set $V$ if and only if the corresponding condition below holds.",
+      "id": "universal-maximality",
+      "lean_fragment": "∀ U : Finset (Fin n), U.card = k →\n      ((∀ V : Finset (Fin n), V.card = k →\n        wishpoolCyclePowerEdgeCount s V ≤ wishpoolCyclePowerEdgeCount s U) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a $k$-element set $U$, let $W$ be the smaller of $U$ and its complement in the vertex set, with $W=U$ in a tie.",
+      "id": "smaller-side",
+      "lean_fragment": "def wishpoolCyclePowerSmallerSide {n : ℕ} (U : Finset (Fin n)) : Finset (Fin n) :=\n  if U.card ≤ Uᶜ.card then U else Uᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n\\le 2s+1$, every $k$-element set qualifies.",
+      "id": "complete-cycle-power",
+      "lean_fragment": "if n ≤ 2 * s + 1 then True\n        else if",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n>2s+1$ and $|W|\\le s+1$, either $W=\\varnothing$",
+      "id": "small-side-branch",
+      "lean_fragment": "else if (wishpoolCyclePowerSmallerSide U).card ≤ s + 1 then\n          wishpoolCyclePowerSmallerSide U = ∅ ∨\n            wishpoolCyclePowerSignedOffsets s (wishpoolCyclePowerSmallerSide U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are $a\\in W$ and $P,Q\\subseteq\\{1,\\ldots,s\\}$ such that\n  $$W=\\{a\\}\\cup\\{a+p:p\\in P\\}\\cup\\{a-q:q\\in Q\\},\\qquad |P|+|Q|=|W|-1,$$\n  and every $p\\in P$ and $q\\in Q$ satisfies $p+q\\le s$ or $p+q\\ge n-s$.",
+      "id": "signed-offsets",
+      "lean_fragment": "def wishpoolCyclePowerSignedOffsets {n : ℕ} (s : ℕ) (U : Finset (Fin n)) : Prop :=\n  ∃ a : Fin n, ∃ P Q : Finset (Fin n),\n    (∀ p ∈ P, 0 < p.val ∧ p.val ≤ s) ∧\n    (∀ q ∈ Q, 0 < q.val ∧ q.val ≤ s) ∧\n    P.card + Q.card = U.card - 1 ∧\n    U = insert a (P.image (fun p => a + p) ∪ Q.image (fun q => a - q)) ∧\n    ∀ p ∈ P, ∀ q ∈ Q, p.val + q.val ≤ s ∨ n - s ≤ p.val + q.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n>2s+1$ and $|W|>s+1$, the set $U$ consists of $k$ cyclically consecutive vertices, that is, $U=\\{a,a+1,\\ldots,a+k-1\\}$ for some vertex $a$.",
+      "id": "large-side-cyclic-interval",
+      "lean_fragment": "def wishpoolCyclePowerIsInterval {n : ℕ} (U : Finset (Fin n)) : Prop :=\n  U = ∅ ∨ ∃ a : Fin n, ∀ x : Fin n, x ∈ U ↔ (x - a).val < U.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
+  "reading": {
+    "en": {
+      "contribution": "The formal target characterizes all maximizing vertex sets at every positive radius below the cycle order and every positive permitted size. The criteria cover complete powers, small sides of the vertex cut, and cyclic intervals.",
+      "credit": "Kristiyan Vasilev proved interval attainment and posed the classification question. Trureturing proves the full characterization for the allowed orders, radii, and sizes.",
+      "motivation": "Consecutive vertices attain the edge maximum in a power of a cycle. The alternating triple on the cycle with six vertices at radius two shows that other maximizers can occur.",
+      "statement": "Let $C_n^s$ have vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance in the cycle $C_n$ is at most $s$. For $U\\subseteq\\mathbb{Z}/n\\mathbb{Z}$, write $e_s(U)$ for the number of undirected edges with both endpoints in $U$. Vasilev proved that every set of $k$ cyclically consecutive vertices maximizes $e_s$ among the $k$-element sets. His example $\\{1,3,5\\}$ for $(n,s,k)=(6,2,3)$ also attains the maximum.\n\nClassify all maximizers for every allowed triple $(n,s,k)$. For a $k$-element set $U$, let $W$ be the smaller of $U$ and its complement in the vertex set, with $W=U$ in a tie. Prove that $e_s(U)\\ge e_s(V)$ for every $k$-element set $V$ if and only if the corresponding condition below holds.\n\n- If $n\\le 2s+1$, every $k$-element set qualifies.\n- If $n>2s+1$ and $|W|\\le s+1$, either $W=\\varnothing$ or there are $a\\in W$ and $P,Q\\subseteq\\{1,\\ldots,s\\}$ such that\n  $$W=\\{a\\}\\cup\\{a+p:p\\in P\\}\\cup\\{a-q:q\\in Q\\},\\qquad |P|+|Q|=|W|-1,$$\n  and every $p\\in P$ and $q\\in Q$ satisfies $p+q\\le s$ or $p+q\\ge n-s$.\n- If $n>2s+1$ and $|W|>s+1$, the set $U$ consists of $k$ cyclically consecutive vertices, that is, $U=\\{a,a+1,\\ldots,a+k-1\\}$ for some vertex $a$.",
+      "title": "Vasilev’s classification of induced-edge maximizers in powers of a cycle"
+    },
+    "zh": {
+      "contribution": "形式化目标刻画每个允许的圈图阶数、正幂次和正集合大小下的全部最大化集合，覆盖完全图、所选集合与补集中较小一侧的偏移判据，以及循环区间情形。",
+      "credit": "Kristiyan Vasilev 证明了连续顶点集达到最大值，并提出完整分类问题。Trureturing 给出了所有允许参数下的充分必要条件。",
+      "motivation": "在圈图的幂中，沿圈连续的顶点集可以取得最大的诱导边数。六个顶点的圈图取二次幂时，交错三元组也是最大化集合。",
+      "statement": "设 $C_n^s$ 的顶点集为 $\\mathbb{Z}/n\\mathbb{Z}$。两个不同顶点相邻，当且仅当它们在原圈图 $C_n$ 中的距离至多为 $s$。对 $U\\subseteq\\mathbb{Z}/n\\mathbb{Z}$，记 $e_s(U)$ 为两个端点都在 $U$ 中的无向边数。Vasilev 证明了任意沿圈连续的 $k$ 个顶点都能在所有 $k$ 元集合中取得最大的 $e_s$。他给出的例子 $\\{1,3,5\\}$ 在 $(n,s,k)=(6,2,3)$ 时也取得最大值。\n\n对每组满足条件的 $(n,s,k)$，分类所有取得最大值的集合。对任意 $k$ 元集合 $U$，令 $W$ 为 $U$ 与其在顶点集中的补集里基数较小的一方。若两者等大，取 $W=U$。证明对每个 $k$ 元集合 $V$ 均有 $e_s(U)\\ge e_s(V)$，当且仅当下列对应条件成立。\n\n- 若 $n\\le 2s+1$，所有 $k$ 元集合都符合条件。\n- 若 $n>2s+1$ 且 $|W|\\le s+1$，则 $W=\\varnothing$，或者存在 $a\\in W$ 和 $P,Q\\subseteq\\{1,\\ldots,s\\}$，使得\n  $$W=\\{a\\}\\cup\\{a+p:p\\in P\\}\\cup\\{a-q:q\\in Q\\},\\qquad |P|+|Q|=|W|-1,$$\n  且任意 $p\\in P$ 与 $q\\in Q$ 都满足 $p+q\\le s$ 或 $p+q\\ge n-s$。\n- 若 $n>2s+1$ 且 $|W|>s+1$，则 $U$ 由沿圈连续的 $k$ 个顶点组成，即存在顶点 $a$ 使 $U=\\{a,a+1,\\ldots,a+k-1\\}$。",
+      "title": "Vasilev 的圈图幂诱导边数最大化集合分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-060024-EA23-VasilevCyclePowerMaximizers",
+  "review_scope": {
+    "boundary_cases": "The allowed order starts at two. The complete cutoff is inclusive. The next even order has missing antipodal edges. Empty and tied smaller sides, the size cutoff and wrapping intervals are accounted for.",
+    "correspondence": {
+      "conclusion": "A set maximizes exactly when it meets its branch criterion for a complete power, a small side described by the empty set or signed offsets, or a cyclic interval at the remaining sizes.",
+      "correspondence": "Comparison with every equal-size subset expresses attaining the maximum. The target tests the three cases in both directions and includes cardinality ties and modular wraparound.",
+      "definitions": "Finite residues carry the simple cycle power defined through shortest walks. The target uses induced unordered edge counts, the smaller side of the vertex cut, signed offsets, and cyclic intervals.",
+      "hypotheses": "The order, radius and selected size are positive, the radius is below the order, and the size is at most the order. Both the selection and every admitted competitor have the prescribed size.",
+      "reviewer": "site-review-FceQqis9jvDsVVOE33UI-A3F874n-meYIbrnqtcdZEA",
+      "scope": "The classification covers the external author’s general question across the full source range. The fixed Trureturing declaration provides it in the second conjunct.",
+      "source_statement": "The unnumbered question after Theorem One in the first arXiv version asks for the complete classification of maximizing sets. The theorem and introduction supply the parameter range and objective."
+    },
+    "dependencies": "The frozen definitions use Mathlib simple graphs, extended distance and finite sets. The proof pins the Trureturing graph-power classification and derives its order bound from the source hypotheses.",
+    "domains": "The parameters are natural numbers. Sets of finite residues model the vertex subsets. Vertex shifts are modular and magnitude inequalities use the ordinary representatives.",
+    "nonvacuity": "At each permitted size a cyclic interval exists and attains the maximum by the source theorem. The alternating triple illustrates an additional maximizer in the small-side branch.",
+    "preparer": "site-publication-ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
+    "reviewer": "site-review-FceQqis9jvDsVVOE33UI-A3F874n-meYIbrnqtcdZEA",
+    "source_sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60",
+    "target_digest": "c8907385a2c213d84ef3604543b622c043b15f426b8ec2692a844fdb188cf1f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kristiyan Vasilev"
+    ],
+    "locator": "Introduction, unnumbered question in the paragraph immediately after Theorem One.",
+    "path": "README.md",
+    "prior_credit": "Kristiyan Vasilev proved interval attainment in Theorem One and asked for a complete classification. Trureturing proved the complete classification at arbitrary positive radius, including the small-side and cyclic-interval cases.",
+    "revision": "ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
+    "sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60"
+  },
+  "source_digest": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60",
+  "sources": {
+    "README.md": {
+      "sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpoolCyclePower (n s : ℕ) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ (s : ℕ∞)\n  symm.symm x y h := ⟨h.1.symm, by simpa only [SimpleGraph.edist_comm] using h.2⟩\n  loopless.irrefl _ h := h.1 rfl\n\nnoncomputable def wishpoolCyclePowerEdgeCount {n : ℕ} (s : ℕ) (U : Finset (Fin n)) : ℕ :=\n  Nat.card (((wishpoolCyclePower n s).induce (U : Set (Fin n))).edgeSet)\n\ndef wishpoolCyclePowerSmallerSide {n : ℕ} (U : Finset (Fin n)) : Finset (Fin n) :=\n  if U.card ≤ Uᶜ.card then U else Uᶜ\n\ndef wishpoolCyclePowerSignedOffsets {n : ℕ} (s : ℕ) (U : Finset (Fin n)) : Prop :=\n  ∃ a : Fin n, ∃ P Q : Finset (Fin n),\n    (∀ p ∈ P, 0 < p.val ∧ p.val ≤ s) ∧\n    (∀ q ∈ Q, 0 < q.val ∧ q.val ≤ s) ∧\n    P.card + Q.card = U.card - 1 ∧\n    U = insert a (P.image (fun p => a + p) ∪ Q.image (fun q => a - q)) ∧\n    ∀ p ∈ P, ∀ q ∈ Q, p.val + q.val ≤ s ∨ n - s ≤ p.val + q.val\n\ndef wishpoolCyclePowerIsInterval {n : ℕ} (U : Finset (Fin n)) : Prop :=\n  U = ∅ ∨ ∃ a : Fin n, ∀ x : Fin n, x ∈ U ↔ (x - a).val < U.card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n s k : ℕ, 0 < s → s < n → 0 < k → k ≤ n →\n    ∀ U : Finset (Fin n), U.card = k →\n      ((∀ V : Finset (Fin n), V.card = k →\n        wishpoolCyclePowerEdgeCount s V ≤ wishpoolCyclePowerEdgeCount s U) ↔\n        if n ≤ 2 * s + 1 then True\n        else if (wishpoolCyclePowerSmallerSide U).card ≤ s + 1 then\n          wishpoolCyclePowerSmallerSide U = ∅ ∨\n            wishpoolCyclePowerSignedOffsets s (wishpoolCyclePowerSmallerSide U)\n        else wishpoolCyclePowerIsInterval U)\n",
+    "state": "preparing",
+    "target_digest": "c8907385a2c213d84ef3604543b622c043b15f426b8ec2692a844fdb188cf1f5"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed radius and singleton and full-set selections are included.",
+      "clause": "parameters",
+      "conclusion": "The characterization applies throughout the parameter range of the source theorem and its following question.",
+      "definitions": "The order counts vertices, the radius is the distance cutoff, and the size counts selected vertices.",
+      "dependencies": "The bound on the order follows from the first two comparisons in the natural-number binder.",
+      "hypotheses": "A positive radius strictly below the order implies at least two vertices. The selected size is positive and at most the order.",
+      "nonvacuity": "Taking the first vertices in cyclic order provides a set of each permitted size.",
+      "quantifiers": "The three natural numbers are universal, and every eligible selected set is then quantified.",
+      "scope_and_credit": "The full range comes from Vasilev’s Theorem One and its surrounding discussion in the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest allowed order of two, the two vertices are connected by an edge. The shorter arc gives the distance at larger orders.",
+      "clause": "graph-power",
+      "conclusion": "A pair of vertices is adjacent exactly when they are distinct and their cycle distance meets the cutoff.",
+      "definitions": "Finite residues represent the cycle vertices, and extended graph distance gives the shortest cycle-walk length.",
+      "dependencies": "The definition uses the Mathlib cycle graph and extended distance. Symmetry and looplessness follow from its displayed fields.",
+      "hypotheses": "The radius is positive and below the order. Distinctness enforces the simple graph convention.",
+      "nonvacuity": "At each allowed order, consecutive distinct vertices have distance one and are joined at every permitted radius.",
+      "quantifiers": "The definition provides adjacency for any pair of vertices in the residue vertex set.",
+      "scope_and_credit": "The graph is the cycle specialization of the graph power in Vasilev’s introduction, with residue coordinates as in his notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons have zero induced edges, and the full vertex set induces every edge of the power.",
+      "clause": "induced-edge-count",
+      "conclusion": "The natural cardinality of the induced edge set counts each undirected edge with two selected endpoints once.",
+      "definitions": "The induced simple graph retains the selected vertices and inherited adjacency. Its edge set consists of unordered pairs.",
+      "dependencies": "The induced graph has a finite vertex type, so natural cardinality gives the finite edge count.",
+      "hypotheses": "Each selection is a finite subset of the vertex type of the defined power graph.",
+      "nonvacuity": "Singleton and full-set selections exist at each allowed order, and their edge counts are finite.",
+      "quantifiers": "The same edge-count function applies to every finite vertex subset and to both sides of each comparison.",
+      "scope_and_credit": "The source objective is the number of edges in the subgraph induced by a set of prescribed size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each selected set competes with itself. Equal counts for distinct sets are included, as in the six-vertex example.",
+      "clause": "universal-maximality",
+      "conclusion": "The equivalence requires every maximizer to meet the criterion and every set meeting the criterion to be a maximizer.",
+      "definitions": "A maximizer is a set whose induced-edge count is at least the count of each equal-size competitor.",
+      "dependencies": "The Lean inequality places the competitor on the left of less than or equal, which expresses the manuscript’s comparison.",
+      "hypotheses": "The selected set and all admitted competitors have exactly the prescribed cardinality.",
+      "nonvacuity": "An interval of the prescribed size exists and attains the maximum by Vasilev’s theorem.",
+      "quantifiers": "Every selected set of the prescribed size is tested against every competitor of the same size.",
+      "scope_and_credit": "The question after Theorem One asks for all maximizers. The fixed Trureturing result proves the criterion in both directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full selection gives an empty smaller side. A half-size selection on an even cycle uses the original selection.",
+      "clause": "smaller-side",
+      "conclusion": "The chosen side is a side of least cardinality, with the selected set chosen in a tie.",
+      "definitions": "The complement is taken in all residues, and the original selected set is chosen at equal cardinalities.",
+      "dependencies": "The definition uses natural-cardinality comparison and the ordinary finite-set complement.",
+      "hypotheses": "Both sides are finite subsets of the same vertex type under the canonical finite-set complement.",
+      "nonvacuity": "Order six and size three exercise the tie rule in Vasilev’s alternating-triple example.",
+      "quantifiers": "For every eligible selected set, the two cardinalities determine one choice of side.",
+      "scope_and_credit": "The choice of side is auxiliary machinery in the Trureturing classification of the external question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at twice the radius plus one belongs to this branch. Increasing the order by one produces antipodal nonedges.",
+      "clause": "complete-cycle-power",
+      "conclusion": "The truth predicate in this branch means that every eligible selected set maximizes.",
+      "definitions": "The power is complete when the radius covers the greatest shorter-arc separation.",
+      "dependencies": "All unordered pairs in a complete graph are edges, so the number of edges depends only on the selected cardinality.",
+      "hypotheses": "The order is at most twice the radius plus one, in addition to the global source bounds.",
+      "nonvacuity": "At order three and radius one every two-element selection induces one edge.",
+      "quantifiers": "The complete-graph branch concerns every eligible set of the prescribed size.",
+      "scope_and_credit": "The cutoff follows the source graph definition. The preliminary simplification in the paper overstates completeness by one order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full selection yields the empty-side disjunct. The cutoff includes the middle size at the first noncomplete order.",
+      "clause": "small-side-branch",
+      "conclusion": "The smaller side must be empty or have the signed-offset form, and either alternative suffices for maximality.",
+      "definitions": "The smaller side is determined by the preceding cardinality rule. Signed offsets describe eligible nonempty sides.",
+      "dependencies": "The nested conditional preserves the complement convention and is the same branch used in the fixed graph-power theorem.",
+      "hypotheses": "The outer branch requires an order above the complete cutoff. The small-side size can equal the radius plus one.",
+      "nonvacuity": "The six-vertex alternating triple at radius two provides a nonempty optimal side at the cutoff.",
+      "quantifiers": "Every selection in the noncomplete case whose smaller side meets the bound is tested by the disjunction.",
+      "scope_and_credit": "Vasilev supplies the nonconsecutive example. Trureturing proves the general smaller-side criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton can use both offset sets empty. Equality is included in the separation comparisons, and the empty side has its own disjunct.",
+      "clause": "signed-offsets",
+      "conclusion": "The union reconstructs the side and ensures that it contains the anchor. The cardinality counts all offsets, and the disjunction gives the allowed shorter separation of opposite signs.",
+      "definitions": "The anchor and shifted vertices are residues. Each magnitude is represented by its natural value from one through the radius.",
+      "dependencies": "Addition and subtraction on residues implement modular shifts. Bounds and pair sums on the natural representatives implement ordinary magnitude arithmetic.",
+      "hypotheses": "The predicate is applied to the smaller side in the noncomplete range. The radius bound places all permitted magnitudes below the order.",
+      "nonvacuity": "On six vertices the alternating triple can use anchor one and magnitude two in both sign sets. Their sum four meets the wraparound bound.",
+      "quantifiers": "The anchor and both offset sets are existential. The magnitude restrictions and opposite-sign conditions are universal.",
+      "scope_and_credit": "The source fixes the cyclic distance and gives the alternating triple. The signed-offset characterization comes from the Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset test admits wrapping intervals. Positive selection size rules out the empty alternative in the predicate.",
+      "clause": "large-side-cyclic-interval",
+      "conclusion": "The final branch makes maximality equivalent to the original selection being a cyclic interval of that size.",
+      "definitions": "Membership is equivalent to having a forward modular offset from the start below the selected cardinality.",
+      "dependencies": "The interval uses the natural representative of modular subtraction in the same finite cycle vertex type.",
+      "hypotheses": "Both sides have cardinality strictly above one more than the radius, and the selected set has the prescribed positive size.",
+      "nonvacuity": "At radius one and order six, a three-vertex interval has both sides larger than two.",
+      "quantifiers": "The interval condition existentially chooses a start and tests membership for every vertex of the cycle.",
+      "scope_and_credit": "Vasilev proves interval attainment. Trureturing proves the necessity of the interval description in this branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c3edb2f9be6d54ef2f2def7b93a95326158b47c1ad7deda374eb18b2326fc67",
+  "repository": "lean4human/L4H-20261212-060024-EA23-VasilevCyclePowerMaximizers",
+  "reviewer_operation": "site-review-FceQqis9jvDsVVOE33UI-A3F874n-meYIbrnqtcdZEA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Vasilev defines graph powers and induced-edge maximization in the introduction, quantifies all positive allowed parameters in Theorem One, and immediately asks for a complete classification. The paper proves interval attainment and later derives an edge count in a stated range. The frozen comparison covers every same-size competitor and the three branches characterize all maximizers, including the boundary illustrated by the source’s alternating triple. The fixed Trureturing theorem supplies both directions of that classification.",
+  "source_digest": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60",
+  "target_id": "proposition"
+}
