@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-060024-EA23-VasilevCyclePowerMaximizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n^s$ have vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance in the cycle $C_n$ is at most $s$. For $U\\subseteq\\mathbb{Z}/n\\mathbb{Z}$, write $e_s(U)$ for the number of undirected edges with both endpoints in $U$. Vasilev proved that every set of $k$ cyclically consecutive vertices maximizes $e_s$ among the $k$-element sets. His example $\\{1,3,5\\}$ for $(n,s,k)=(6,2,3)$ also attains the maximum.\n\nClassify all maximizers for every allowed triple $(n,s,k)$. For a $k$-element set $U$, let $W$ be the smaller of $U$ and its complement in the vertex set, with $W=U$ in a tie. Prove that $e_s(U)\\ge e_s(V)$ for every $k$-element set $V$ if and only if the corresponding condition below holds.\n\n- If $n\\le 2s+1$, every $k$-element set qualifies.\n- If $n>2s+1$ and $|W|\\le s+1$, either $W=\\varnothing$ or there are $a\\in W$ and $P,Q\\subseteq\\{1,\\ldots,s\\}$ such that\n  $$W=\\{a\\}\\cup\\{a+p:p\\in P\\}\\cup\\{a-q:q\\in Q\\},\\qquad |P|+|Q|=|W|-1,$$\n  and every $p\\in P$ and $q\\in Q$ satisfies $p+q\\le s$ or $p+q\\ge n-s$.\n- If $n>2s+1$ and $|W|>s+1$, the set $U$ consists of $k$ cyclically consecutive vertices, that is, $U=\\{a,a+1,\\ldots,a+k-1\\}$ for some vertex $a$.",
+          "title": "Vasilev’s classification of induced-edge maximizers in powers of a cycle",
+          "value": "The classification determines exactly when cyclic intervals and other vertex sets attain equality in the cycle-power edge-isoperimetric inequality."
+        },
+        "zh": {
+          "statement": "设 $C_n^s$ 的顶点集为 $\\mathbb{Z}/n\\mathbb{Z}$。两个不同顶点相邻，当且仅当它们在原圈图 $C_n$ 中的距离至多为 $s$。对 $U\\subseteq\\mathbb{Z}/n\\mathbb{Z}$，记 $e_s(U)$ 为两个端点都在 $U$ 中的无向边数。Vasilev 证明了任意沿圈连续的 $k$ 个顶点都能在所有 $k$ 元集合中取得最大的 $e_s$。他给出的例子 $\\{1,3,5\\}$ 在 $(n,s,k)=(6,2,3)$ 时也取得最大值。\n\n对每组满足条件的 $(n,s,k)$，分类所有取得最大值的集合。对任意 $k$ 元集合 $U$，令 $W$ 为 $U$ 与其在顶点集中的补集里基数较小的一方。若两者等大，取 $W=U$。证明对每个 $k$ 元集合 $V$ 均有 $e_s(U)\\ge e_s(V)$，当且仅当下列对应条件成立。\n\n- 若 $n\\le 2s+1$，所有 $k$ 元集合都符合条件。\n- 若 $n>2s+1$ 且 $|W|\\le s+1$，则 $W=\\varnothing$，或者存在 $a\\in W$ 和 $P,Q\\subseteq\\{1,\\ldots,s\\}$，使得\n  $$W=\\{a\\}\\cup\\{a+p:p\\in P\\}\\cup\\{a-q:q\\in Q\\},\\qquad |P|+|Q|=|W|-1,$$\n  且任意 $p\\in P$ 与 $q\\in Q$ 都满足 $p+q\\le s$ 或 $p+q\\ge n-s$。\n- 若 $n>2s+1$ 且 $|W|>s+1$，则 $U$ 由沿圈连续的 $k$ 个顶点组成，即存在顶点 $a$ 使 $U=\\{a,a+1,\\ldots,a+k-1\\}$。",
+          "title": "Vasilev 的圈图幂诱导边数最大化集合分类问题",
+          "value": "这一分类刻画了沿圈连续的集合及其他顶点集何时在圈图幂的边等周不等式中取等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kristiyan Vasilev"
+        ],
+        "locator": "Introduction, unnumbered question in the paragraph immediately after Theorem One.",
+        "path": "README.md",
+        "prior_credit": "Kristiyan Vasilev proved interval attainment in Theorem One and asked for a complete classification. Trureturing proved the complete classification at arbitrary positive radius, including the small-side and cyclic-interval cases.",
+        "revision": "ddf3c3d58b3bf9b2d5b51ec9eee0382ff4930719",
+        "sha256": "24081f8245de8a6b96b67b31cf6e606d54f9b5e7b5665d2ddc62db7600af3e60"
+      },
+      "state": "preparing",
+      "target_digest": "c8907385a2c213d84ef3604543b622c043b15f426b8ec2692a844fdb188cf1f5"
+    }
+  }
 }
